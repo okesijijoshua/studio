@@ -21,4 +21,4 @@
  * - To turn off the global sale, set:
  *   export const GLOBAL_DISCOUNT = 0;
  */
-export const GLOBAL_DISCOUNT = 0;
+export const GLOBAL_DISCOUNT = 10;
