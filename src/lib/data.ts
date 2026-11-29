@@ -1767,7 +1767,7 @@ export const products: Product[] = [
     "image": "/images/10_Azzaro-Wanted_HD.png",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "Fruity",
+    "notes": "Floral",
     "details": { "size": "" }
   },
   {
@@ -1780,7 +1780,7 @@ export const products: Product[] = [
     "image": "/images/11_Azzaro-Most-Wanted-Intense_HD.png",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "Amber, Woody",
+    "notes": "Woody",
     "details": { "size": "" }
   },
   {
@@ -1806,7 +1806,7 @@ export const products: Product[] = [
     "image": "/images/36_Bleu de Chanel.webp",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "Citrus",
+    "notes": "Floral",
     "details": { "size": "" }
   },
   {
@@ -1832,7 +1832,7 @@ export const products: Product[] = [
     "image": "/images/34_Dolce & Gabbana Devotion.webp",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "Orange Blossom",
+    "notes": "Oriental",
     "details": { "size": "100ml" }
   },
   {
@@ -1858,7 +1858,7 @@ export const products: Product[] = [
     "image": "/images/33_LouisVuittonImaginationEDP100ml.webp",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "Amber, Black Tea, Citrus",
+    "notes": "Floral",
     "details": { "size": "" }
   },
   {
@@ -2053,7 +2053,7 @@ export const products: Product[] = [
     "image": "/images/Supremacy Collectors-Edition.PNG",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Bergamot",
+    "notes": "Oriental",
     "details": { "size": "100ml" }
   },
   {
@@ -2131,7 +2131,7 @@ export const products: Product[] = [
     "image": "/images/10_French-Avenue-Spectre-Ghost_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Incense",
+    "notes": "Woody",
     "details": { "size": "" }
   },
   {
@@ -2235,7 +2235,7 @@ export const products: Product[] = [
     "image": "/images/04_Rayhaan-Lion_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Pear",
+    "notes": "Floral",
     "details": { "size": "" }
   },
   {
@@ -2300,7 +2300,7 @@ export const products: Product[] = [
     "image": "/images/01_Maison-Asrar-Vanilla-Voyage_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Caramel, Honey, Tonka, Jasmine, Vanilla, Amber, Musk",
+    "notes": "Spicy",
     "details": { "size": "" }
   }
 
