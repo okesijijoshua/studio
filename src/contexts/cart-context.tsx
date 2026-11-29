@@ -3,7 +3,7 @@
 
 import React, { createContext, useState, useEffect, useMemo, type ReactNode } from 'react';
 import type { CartItem, Product } from '@/lib/types';
-import { GLOBAL_DISCOUNT } from '@/lib/config';
+import { getProductPricing } from '@/lib/pricing';
 
 interface CartContextType {
   cartItems: CartItem[];
@@ -83,11 +83,8 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const totalPrice = useMemo(() => {
     return cartItems.reduce((total, item) => {
-      const activeDiscount = item.product.discount ?? GLOBAL_DISCOUNT;
-      const price = activeDiscount > 0
-        ? item.product.price - (item.product.price * activeDiscount / 100)
-        : item.product.price;
-      return total + price * item.quantity;
+      const { salePrice } = getProductPricing(item.product);
+      return total + salePrice * item.quantity;
     }, 0);
   }, [cartItems]);
 

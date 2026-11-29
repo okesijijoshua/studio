@@ -16,7 +16,7 @@ import { useEffect, useState, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { GLOBAL_DISCOUNT } from '@/lib/config';
+import { getProductPricing } from '@/lib/pricing';
 
 
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -79,9 +79,7 @@ export default function ProductDetailPage() {
     return <div className="container mx-auto py-10 text-center">Loading product...</div>;
   }
 
-  const activeDiscount = product.discount ?? GLOBAL_DISCOUNT;
-  const originalPrice = product.price;
-  const discountedPrice = activeDiscount > 0 ? originalPrice - (originalPrice * activeDiscount / 100) : originalPrice;
+  const { discount: activeDiscount, salePrice, formerPrice } = getProductPricing(product);
 
   const handleAddToCart = () => {
     addToCart(product, 1);
@@ -124,9 +122,9 @@ export default function ProductDetailPage() {
             </div>
             
              <div className="flex items-baseline gap-4">
-                <p className="text-3xl font-semibold">{formatPrice(discountedPrice)}</p>
-                {activeDiscount > 0 && (
-                    <p className="text-xl text-muted-foreground line-through">{formatPrice(originalPrice)}</p>
+                <p className="text-3xl font-semibold">{formatPrice(salePrice)}</p>
+                {formerPrice !== null && (
+                    <p className="text-xl text-muted-foreground line-through">{formatPrice(formerPrice)}</p>
                 )}
             </div>
             

@@ -32,7 +32,7 @@ import { Truck, CreditCard, Info, MapPin, CheckCircle } from 'lucide-react';
 import { getShippingCost, abujaLocations, nigeriaStates } from '@/lib/shipping';
 // Removed legacy Paystack client integration – server‑side init will be used
 
-import { GLOBAL_DISCOUNT } from '@/lib/config';
+import { getProductPricing } from '@/lib/pricing';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Separator } from '@/components/ui/separator';
 
@@ -374,9 +374,7 @@ export default function CheckoutPage() {
             <CardContent>
                 <div className="space-y-4">
                     {cartItems.map(item => {
-                        const activeDiscount = item.product.discount ?? GLOBAL_DISCOUNT;
-                        const originalPrice = item.product.price;
-                        const discountedPrice = activeDiscount > 0 ? originalPrice - (originalPrice * activeDiscount / 100) : originalPrice;
+                        const { salePrice, formerPrice } = getProductPricing(item.product);
                         
                         return (
                             <div key={item.product.id} className="flex items-center justify-between">
@@ -388,9 +386,9 @@ export default function CheckoutPage() {
                                     </div>
                                 </div>
                                 <div className="text-right">
-                                    <p className="font-medium">{formatPrice(discountedPrice * item.quantity)}</p>
-                                    {activeDiscount > 0 && (
-                                        <p className="text-sm text-muted-foreground line-through">{formatPrice(originalPrice * item.quantity)}</p>
+                                    <p className="font-medium">{formatPrice(salePrice * item.quantity)}</p>
+                                    {formerPrice !== null && (
+                                        <p className="text-sm text-muted-foreground line-through">{formatPrice(formerPrice * item.quantity)}</p>
                                     )}
                                 </div>
                             </div>

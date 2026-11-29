@@ -11,7 +11,7 @@ import { useCart } from '@/hooks/use-cart';
 import { useToast } from '@/hooks/use-toast';
 import { ShoppingCart, Eye } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
-import { GLOBAL_DISCOUNT } from '@/lib/config';
+import { getProductPricing } from '@/lib/pricing';
 
 interface ProductCardProps {
   product: Product;
@@ -35,9 +35,7 @@ export function ProductCard({ product, currentPage }: ProductCardProps) {
   
   const productLink = currentPage ? `/products/${product.id}?fromPage=${currentPage}` : `/products/${product.id}`;
 
-  const activeDiscount = product.discount ?? GLOBAL_DISCOUNT;
-  const originalPrice = product.price;
-  const discountedPrice = activeDiscount > 0 ? originalPrice - (originalPrice * activeDiscount / 100) : originalPrice;
+  const { discount: activeDiscount, salePrice, formerPrice } = getProductPricing(product);
   const imageSrc = product.image.startsWith('/') || /^https?:\/\//i.test(product.image)
     ? product.image
     : `/${product.image.replace(/^\.\/+/, '')}`;
@@ -57,7 +55,7 @@ export function ProductCard({ product, currentPage }: ProductCardProps) {
             />
              {activeDiscount > 0 && (
                 <Badge variant="destructive" className="absolute top-2 left-2 text-sm">
-                    {activeDiscount}% OFF
+                    SALE
                 </Badge>
             )}
              <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -77,9 +75,9 @@ export function ProductCard({ product, currentPage }: ProductCardProps) {
       </Link>
       <CardFooter className="flex flex-col items-start gap-2 p-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
          <div className="flex flex-col items-start sm:flex-row sm:items-center sm:gap-2">
-            <p className="text-lg font-semibold">{formatPrice(discountedPrice)}</p>
-            {activeDiscount > 0 && (
-                <p className="text-sm text-muted-foreground line-through">{formatPrice(originalPrice)}</p>
+            <p className="text-lg font-semibold">{formatPrice(salePrice)}</p>
+            {formerPrice !== null && (
+                <p className="text-sm text-muted-foreground line-through">{formatPrice(formerPrice)}</p>
             )}
         </div>
         {product.price > 0 ? (

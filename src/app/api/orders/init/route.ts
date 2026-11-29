@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { db } from '@/lib/server/firebaseAdmin';
 import { products } from '@/lib/data';
 import { getShippingCost } from '@/lib/shipping';
-import { GLOBAL_DISCOUNT } from '@/lib/config';
+import { getProductPricing } from '@/lib/pricing';
 import { randomUUID } from 'crypto';
 
 // Request schema
@@ -46,8 +46,7 @@ export async function POST(request: Request) {
     const detailedCart = parsed.cart.map((item) => {
       const prod = products.find((p) => p.id === item.product.id);
       if (!prod) throw new Error(`Product ${item.product.id} not found`);
-      const discount = prod.discount ?? GLOBAL_DISCOUNT;
-      const unitPrice = Math.round((prod.price * (1 - discount / 100)) * 100) / 100;
+      const { salePrice: unitPrice } = getProductPricing(prod);
       const lineTotal = unitPrice * item.quantity;
       subTotal += lineTotal;
       return { product: { ...prod, price: unitPrice }, quantity: item.quantity };
