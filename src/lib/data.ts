@@ -1767,8 +1767,8 @@ export const products: Product[] = [
     "image": "/images/10_Azzaro-Wanted_HD.png",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "Floral",
-    "details": { "size": "undefined" }
+    "notes": "Spicy",
+    "details": { "size": "100ml" }
   },
   {
     "id": "119",
@@ -1780,8 +1780,8 @@ export const products: Product[] = [
     "image": "/images/11_Azzaro-Most-Wanted-Intense_HD.png",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "Woody",
-    "details": { "size": "undefined" }
+    "notes": "Spicy",
+    "details": { "size": "100ml" }
   },
   {
     "id": "120",
@@ -1793,8 +1793,8 @@ export const products: Product[] = [
     "image": "/images/09_Azzaro-Wanted-Gold_HD.png",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Woody",
+    "details": { "size": "100ml" }
   },
   {
     "id": "121",
@@ -1806,8 +1806,8 @@ export const products: Product[] = [
     "image": "/images/36_Bleu de Chanel.webp",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "Floral",
-    "details": { "size": "undefined" }
+    "notes": "Woody",
+    "details": { "size": "100ml" }
   },
   {
     "id": "122",
@@ -1819,8 +1819,8 @@ export const products: Product[] = [
     "image": "/images/35_Coco Mademoiselle Chanel.webp",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Floral",
+    "details": { "size": "100ml" }
   },
   {
     "id": "123",
@@ -1846,7 +1846,7 @@ export const products: Product[] = [
     "category": "Perfume",
     "perfumeType": "Designer",
     "notes": "Floral",
-    "details": { "size": "undefined" }
+    "details": { "size": "125ml" }
   },
   {
     "id": "125",
@@ -1858,8 +1858,8 @@ export const products: Product[] = [
     "image": "/images/33_LouisVuittonImaginationEDP100ml.webp",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "Floral",
-    "details": { "size": "undefined" }
+    "notes": "Fresh",
+    "details": { "size": "100ml" }
   },
   {
     "id": "126",
@@ -1871,8 +1871,8 @@ export const products: Product[] = [
     "image": "/images/32_Sauvage Dior Elixir.jpeg",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Spicy",
+    "details": { "size": "60ml" }
   },
   {
     "id": "127",
@@ -1884,8 +1884,8 @@ export const products: Product[] = [
     "image": "/images/14_Spicebomb-Dark-Leather_HD.png",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Spicy",
+    "details": { "size": "90ml" }
   },
   {
     "id": "128",
@@ -1897,8 +1897,8 @@ export const products: Product[] = [
     "image": "/images/13_Spicebomb-Extreme_HD.png",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Spicy",
+    "details": { "size": "90ml" }
   },
   {
     "id": "129",
@@ -1910,8 +1910,8 @@ export const products: Product[] = [
     "image": "/images/12_Spicebomb-Infrared_HD.png",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Spicy",
+    "details": { "size": "90ml" }
   },
   {
     "id": "130",
@@ -1923,8 +1923,8 @@ export const products: Product[] = [
     "image": "Image 131",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Fresh",
+    "details": { "size": "90ml" }
   },
   {
     "id": "131",
@@ -1936,7 +1936,7 @@ export const products: Product[] = [
     "image": "/images/31_YSL Libre Berry Crush.webp",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
+    "notes": "Floral",
     "details": { "size": "90ml" }
   },
   {
@@ -1949,8 +1949,8 @@ export const products: Product[] = [
     "image": "/images/15_Creed-Oud-Zarian_HD.png",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Woody",
+    "details": { "size": "100ml" }
   },
   {
     "id": "133",
@@ -1962,7 +1962,7 @@ export const products: Product[] = [
     "image": "/images/21_Maison-crivelli-Habiscus-Mahajad.png",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
+    "notes": "Floral",
     "details": { "size": "100ml" }
   },
   {
@@ -1975,8 +1975,8 @@ export const products: Product[] = [
     "image": "/images/22_Maison Crivelli Oud Cadenza.webp",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Woody",
+    "details": { "size": "50ml" }
   },
   {
     "id": "135",
@@ -1988,7 +1988,7 @@ export const products: Product[] = [
     "image": "/images/20_Maison-Crivelli-Oud-Maracuja_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
+    "notes": "Woody",
     "details": { "size": "50ml" }
   },
   {
@@ -2001,8 +2001,8 @@ export const products: Product[] = [
     "image": "/images/19_Nasomatto-Baraonda_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Woody",
+    "details": { "size": "30ml" }
   },
   {
     "id": "137",
@@ -2014,8 +2014,8 @@ export const products: Product[] = [
     "image": "/images/18_Nasomatto-Black-Afgano_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Woody",
+    "details": { "size": "30ml" }
   },
   {
     "id": "138",
@@ -2027,7 +2027,7 @@ export const products: Product[] = [
     "image": "/images/17_Parfums-de-Marly-Althair_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
+    "notes": "Fresh",
     "details": { "size": "125ml" }
   },
   {
@@ -2040,7 +2040,7 @@ export const products: Product[] = [
     "image": "/images/16_Parfums-de-Marly-Delina_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Designer",
-    "notes": "undefined",
+    "notes": "Fresh",
     "details": { "size": "75ml" }
   },
   {
@@ -2067,7 +2067,7 @@ export const products: Product[] = [
     "category": "Perfume",
     "perfumeType": "Signature",
     "notes": "Floral",
-    "details": { "size": "undefined" }
+    "details": { "size": "100ml" }
   },
   {
     "id": "142",
@@ -2079,8 +2079,8 @@ export const products: Product[] = [
     "image": "/images/12_Armaf-Club-de-Nuit-Precieux-IV_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Woody",
+    "details": { "size": "150ml" }
   },
   {
     "id": "143",
@@ -2092,8 +2092,8 @@ export const products: Product[] = [
     "image": "/images/29_Club de Nuit Precieux Extrait.webp",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Woody",
+    "details": { "size": "150ml" }
   },
   {
     "id": "144",
@@ -2118,7 +2118,7 @@ export const products: Product[] = [
     "image": "/images/11_French-Avenue-Liquid-Brun_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
+    "notes": "Fresh",
     "details": { "size": "100ml" }
   },
   {
@@ -2131,8 +2131,8 @@ export const products: Product[] = [
     "image": "/images/10_French-Avenue-Spectre-Ghost_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Woody",
-    "details": { "size": "undefined" }
+    "notes": "Spicy",
+    "details": { "size": "80ml" }
   },
   {
     "id": "147",
@@ -2144,7 +2144,7 @@ export const products: Product[] = [
     "image": "/images/09_Fursan-White_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
+    "notes": "Spicy",
     "details": { "size": "100ml" }
   },
   {
@@ -2157,7 +2157,7 @@ export const products: Product[] = [
     "image": "/images/27_Khadlaj Layaan.webp",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
+    "notes": "Woody",
     "details": { "size": "100ml" }
   },
   {
@@ -2170,7 +2170,7 @@ export const products: Product[] = [
     "image": "/images/08_Lattafa-Pride-Creative-Art_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
+    "notes": "Spicy",
     "details": { "size": "100ml" }
   },
   {
@@ -2183,8 +2183,8 @@ export const products: Product[] = [
     "image": "/images/03_Maison-Asrar-Vanilla-Aura_HD.png",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Oriental",
+    "details": { "size": "100ml" }
   },
   {
     "id": "151",
@@ -2196,8 +2196,8 @@ export const products: Product[] = [
     "image": "/images/23_Riiffs Momento Extrait De Parfum.png",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Oriental",
+    "details": { "size": "100ml" }
   },
   {
     "id": "152",
@@ -2209,7 +2209,7 @@ export const products: Product[] = [
     "image": "/images/07_Faan-Qasida-Sahm_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
+    "notes": "Woody",
     "details": { "size": "200ml" }
   },
   {
@@ -2222,8 +2222,8 @@ export const products: Product[] = [
     "image": "/images/06_Queen-of-Arabia_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Oriental",
+    "details": { "size": "100ml" }
   },
   {
     "id": "154",
@@ -2235,8 +2235,8 @@ export const products: Product[] = [
     "image": "/images/04_Rayhaan-Lion_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Floral",
-    "details": { "size": "undefined" }
+    "notes": "Fresh",
+    "details": { "size": "100ml" }
   },
   {
     "id": "155",
@@ -2248,11 +2248,11 @@ export const products: Product[] = [
     "image": "/images/01_Princess-Reef_HD.png",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Woody",
+    "details": { "size": "100ml" }
   },
   {
-    "id": "157",
+    "id": "156",
     "name": "Swiss Arabian Incense 01",
     "brand": "Swiss Arabian",
     "description": "",
@@ -2261,11 +2261,11 @@ export const products: Product[] = [
     "image": "/images/26_Swiss Arabian Incense 01.webp",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Oriental",
+    "details": { "size": "50ml" }
   },
   {
-    "id": "158",
+    "id": "157",
     "name": "Swiss Arabian Tobacco 01",
     "brand": "Swiss Arabian",
     "description": "",
@@ -2274,11 +2274,11 @@ export const products: Product[] = [
     "image": "/images/25_Swiss Arabian Tobacco 01.webp",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Spicy",
+    "details": { "size": "50ml" }
   },
   {
-    "id": "159",
+    "id": "158",
     "name": "Swiss Arabian Vanilla 01",
     "brand": "Swiss Arabian",
     "description": "",
@@ -2287,11 +2287,11 @@ export const products: Product[] = [
     "image": "/images/24_Swiss Arabian Vanilla 01.png",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "undefined",
-    "details": { "size": "undefined" }
+    "notes": "Oriental",
+    "details": { "size": "50ml" }
   },
   {
-    "id": "160",
+    "id": "159",
     "name": "Maison Asrar Vanilla Voyage",
     "brand": "Maison Asrar",
     "description": "A gourmand fragrance with caramel, honey, tonka, jasmine, vanilla, amber and musk.",
@@ -2300,8 +2300,8 @@ export const products: Product[] = [
     "image": "/images/01_Maison-Asrar-Vanilla-Voyage_HD.jpg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Spicy",
-    "details": { "size": "undefined" }
+    "notes": "Oriental",
+    "details": { "size": "100ml" }
   }
 
 ];
