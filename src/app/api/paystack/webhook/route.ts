@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'crypto';
-import { NextResponse } from 'next/server';
+import { after, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { confirmPaidOrder } from '@/lib/server/order-payment';
+import { confirmPaidOrder, sendConfirmedOrderNotification } from '@/lib/server/order-payment';
 
 export const runtime = 'nodejs';
 
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const confirmation = await confirmPaidOrder(data.reference, data);
+    const confirmation = await confirmPaidOrder(data.reference, data, { deferNotification: true });
     if (!confirmation.ok) {
       if (confirmation.reason === 'order_not_found') {
         // Retry can recover if the order write is briefly delayed.
@@ -65,6 +65,10 @@ export async function POST(request: Request) {
       console.error('Paystack webhook payment did not match its order', data.reference);
       // A signed event with mismatched payment details won't become valid on retry.
       return NextResponse.json({ received: true, ignored: true });
+    }
+
+    if (confirmation.notification) {
+      after(() => sendConfirmedOrderNotification(data.reference, confirmation.notification!));
     }
 
     return NextResponse.json({ received: true });

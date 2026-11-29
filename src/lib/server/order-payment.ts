@@ -1,5 +1,6 @@
 import { db } from '@/lib/server/firebaseAdmin';
 import { sendOrderNotification } from '@/ai/notifications';
+import type { OrderNotificationInput } from '@/ai/notifications';
 
 type PaymentDetails = {
   reference?: unknown;
@@ -19,13 +20,14 @@ type OrderData = {
 };
 
 export type PaymentConfirmation =
-  | { ok: true; alreadyPaid: boolean }
+  | { ok: true; alreadyPaid: boolean; notification?: OrderNotificationInput }
   | { ok: false; reason: 'order_not_found' | 'payment_mismatch' };
 
 /** Validate a Paystack payment and idempotently mark its matching order paid. */
 export async function confirmPaidOrder(
   reference: string,
   payment: PaymentDetails,
+  options: { deferNotification?: boolean } = {},
 ): Promise<PaymentConfirmation> {
   const orderRef = db.collection('orders').doc(reference);
   const orderSnap = await orderRef.get();
@@ -74,22 +76,36 @@ export async function confirmPaidOrder(
 
   if (!result.ok) return result;
 
-  if (result.shouldNotify) {
-    try {
-      const sent = await sendOrderNotification({
-        customer: result.order.customer!,
-        cart: result.order.cart!,
-        total: Number(result.order.total),
-        shipping: Number(result.order.shipping),
-      });
-      await orderRef.update({ notificationStatus: sent ? 'sent' : 'failed' });
-    } catch (error) {
-      console.error('Order notification error:', error);
-      await orderRef.update({ notificationStatus: 'failed' });
-    }
+  if (!result.shouldNotify) return { ok: true, alreadyPaid: result.alreadyPaid };
+
+  const notification: OrderNotificationInput = {
+    customer: result.order.customer!,
+    cart: result.order.cart!,
+    total: Number(result.order.total),
+    shipping: Number(result.order.shipping),
+  };
+  if (options.deferNotification) {
+    return { ok: true, alreadyPaid: result.alreadyPaid, notification };
   }
 
+  await sendConfirmedOrderNotification(reference, notification);
+
   return { ok: true, alreadyPaid: result.alreadyPaid };
+}
+
+/** Send order email notifications and persist their outcome after payment is confirmed. */
+export async function sendConfirmedOrderNotification(
+  reference: string,
+  notification: OrderNotificationInput,
+) {
+  const orderRef = db.collection('orders').doc(reference);
+  try {
+    const sent = await sendOrderNotification(notification);
+    await orderRef.update({ notificationStatus: sent ? 'sent' : 'failed' });
+  } catch (error) {
+    console.error('Order notification error:', error);
+    await orderRef.update({ notificationStatus: 'failed' });
+  }
 }
 
 function isMatchingPayment(reference: string, orderTotal: unknown, payment: PaymentDetails) {
