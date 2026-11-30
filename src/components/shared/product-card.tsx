@@ -73,20 +73,20 @@ export function ProductCard({ product, currentPage }: ProductCardProps) {
             <p className="mt-2 text-sm text-muted-foreground">{product.description}</p>
         </CardContent>
       </Link>
-      <CardFooter className="flex flex-col items-start gap-2 p-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
-         <div className="flex flex-col items-start sm:flex-row sm:items-center sm:gap-2">
-            <p className="text-lg font-semibold">{formatPrice(salePrice)}</p>
+      <CardFooter className="flex flex-col items-stretch gap-3 p-4 pt-2">
+         <div className="flex w-full min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+            <p className="whitespace-nowrap text-lg font-semibold">{formatPrice(salePrice)}</p>
             {formerPrice !== null && (
-                <p className="text-sm text-muted-foreground line-through">{formatPrice(formerPrice)}</p>
+                <p className="whitespace-nowrap text-sm text-muted-foreground line-through">{formatPrice(formerPrice)}</p>
             )}
         </div>
         {product.price > 0 ? (
-          <Button onClick={handleAddToCart} size="sm" className="w-full sm:w-auto">
+          <Button onClick={handleAddToCart} size="sm" className="w-full">
             <ShoppingCart className="mr-2 h-4 w-4" />
             Add to Cart
           </Button>
         ) : (
-           <Button variant="outline" size="sm" asChild className="w-full sm:w-auto">
+           <Button variant="outline" size="sm" asChild className="w-full">
              <Link href={`/products/${product.id}`}>View Details</Link>
           </Button>
         )}
