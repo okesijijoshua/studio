@@ -1732,7 +1732,7 @@ export const products: Product[] = [
     "name": "Black Metal Atomizer",
     "description": "A durable and discreet way to carry your signature scent. This matte black metal atomizer is built for resilience and style, perfect for any occasion.",
     "vibeCheck": "Sleek, modern, and understated. The essential accessory for the man or woman on the move who values both function and form.",
-    "price": 5000,
+    "price": 500,
     "image": "/images/black-metal-atomizer.jpg",
     "category": "Accessory",
     "brand": "-",
