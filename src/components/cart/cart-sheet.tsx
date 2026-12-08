@@ -19,6 +19,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Badge } from '../ui/badge';
+import { getProductPricing } from '@/lib/pricing';
 
 export function CartSheet() {
   const { cartItems, removeFromCart, updateQuantity, totalItems, totalPrice } = useCart();
@@ -49,7 +50,9 @@ export function CartSheet() {
           <>
             <ScrollArea className="flex-1 px-6">
               <div className="flex flex-col gap-4 py-4">
-                {cartItems.map(item => (
+                {cartItems.map(item => {
+                  const { salePrice, formerPrice } = getProductPricing(item.product);
+                  return (
                   <div key={item.product.id} className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-4">
                       <Image
@@ -61,7 +64,10 @@ export function CartSheet() {
                       />
                       <div>
                         <p className="font-semibold">{item.product.name}</p>
-                        <p className="text-sm text-muted-foreground">{formatPrice(item.product.price)}</p>
+                        <p className="text-sm font-medium">{formatPrice(salePrice)}</p>
+                        {formerPrice !== null && (
+                          <p className="text-xs text-muted-foreground line-through">{formatPrice(formerPrice)}</p>
+                        )}
                       </div>
                     </div>
                     <div className="flex flex-col items-end gap-2">
@@ -94,7 +100,8 @@ export function CartSheet() {
                         </Button>
                     </div>
                   </div>
-                ))}
+                  );
+                })}
               </div>
             </ScrollArea>
             <Separator />

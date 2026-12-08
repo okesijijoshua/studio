@@ -1,7 +1,43 @@
 
 import type { Product, Testimonial } from '@/lib/types';
 
-export const products: Product[] = [
+export const PERFUME_OIL_SIZES = [
+  { size: '100ml', originalPrice: 50000, promoPrice: 45000 },
+  { size: '50ml', originalPrice: 25000, promoPrice: 22500 },
+  { size: '20ml', originalPrice: 12000, promoPrice: 10800 },
+] as const;
+
+export const perfumeOils = {
+  Him: [
+    'Invictus', 'Fahrenheit', '9PM', '212 Men', 'Dunhill Desire', 'One Million', 'Versace Eros', 'Club de Nuit',
+  ],
+  Her: [
+    "J'adore", 'Mad About You', 'Lady Million', 'Mango Temptation', 'YSL Libre', 'Delina Exclusif', 'Taj Sunset',
+  ],
+  Unisex: [
+    'God of Fire', 'Guidance 46', 'Imagination', 'Tom Ford Oud Wood', 'Sugar', "Bade'e Al Oud", 'Reef 33',
+    "Supremacy Collector's Edition", 'Boadicea Blue Sapphire', 'Boadicea Complex', 'Bianco Latte', 'Angham', 'Turkish Oudh',
+  ],
+} as const;
+
+const slugify = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+export const perfumeOilProducts: Product[] = (Object.entries(perfumeOils) as [keyof typeof perfumeOils, readonly string[]][])
+  .flatMap(([audience, names]) => names.flatMap((name) =>
+    PERFUME_OIL_SIZES.map(({ size, originalPrice }) => ({
+      id: `oil-${audience.toLowerCase()}-${slugify(name)}-${size.replace('ml', '')}`,
+      name: `${name} Perfume Oil (${size})`,
+      description: `${size} perfume oil: ${name}.`,
+      price: originalPrice,
+      image: '/images/perfume-oil.svg',
+      category: 'Perfume Oil' as const,
+      perfumeOilAudience: audience,
+      brand: 'Dékémi Scents',
+      details: { size },
+    }))
+  ));
+
+const catalogProducts: Product[] = [
   {
     "id": "1",
     "name": "9AM Dive",
@@ -2305,5 +2341,7 @@ export const products: Product[] = [
   }
 
 ];
+
+export const products: Product[] = [...catalogProducts, ...perfumeOilProducts];
 
 export const testimonials: Testimonial[] = [];

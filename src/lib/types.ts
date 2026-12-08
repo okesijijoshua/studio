@@ -6,8 +6,9 @@ export type Product = {
   vibeCheck?: string;
   price: number; // Stored in NGN (default currency)
   image: string;
-  category: 'Perfume' | 'Accessory';
+  category: 'Perfume' | 'Perfume Oil' | 'Accessory';
   perfumeType?: 'Dekemi' | 'Designer' | 'Signature' | 'Mini';
+  perfumeOilAudience?: 'Him' | 'Her' | 'Unisex';
   brand: string;
   notes?: 'Woody' | 'Floral' | 'Oriental' | 'Fresh' | 'Spicy';
   discount?: number; // Discount percentage

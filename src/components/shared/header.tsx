@@ -21,6 +21,7 @@ import {
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/collections', label: 'Perfumes' },
+  { href: '/perfume-oils', label: 'Perfume Oils' },
   { href: '/accessories', label: 'Accessories' },
   { href: '/about', label: 'About Us' },
 ];
@@ -52,10 +53,10 @@ export function Header() {
   return (
     <header
       className={cn(
-        'sticky top-0 z-50 w-full bg-card transition-all duration-300',
+        'sticky top-0 z-50 w-full bg-[#FBF7EA] transition-all duration-300',
         isScrolled
-          ? 'border-b bg-card/80 backdrop-blur-sm'
-          : 'bg-card'
+          ? 'border-b bg-[#FBF7EA]/90 backdrop-blur-sm'
+          : 'bg-[#FBF7EA]'
       )}
     >
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
