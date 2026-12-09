@@ -8,6 +8,7 @@ import { randomUUID } from 'crypto';
 
 // Request schema
 const InitSchema = z.object({
+  fulfillmentMethod: z.enum(['delivery', 'pickup']).default('delivery'),
   customer: z.object({
     fullName: z.string().trim().min(3).max(120),
     email: z.string().email(),
@@ -34,11 +35,13 @@ export async function POST(request: Request) {
     const parsed = InitSchema.parse(raw);
 
     const { abujaLocation, stateLocation, address } = parsed.customer;
-    if (Boolean(abujaLocation) === Boolean(stateLocation)) {
-      return NextResponse.json({ error: 'Select exactly one delivery location' }, { status: 400 });
-    }
-    if (abujaLocation && (!address || address.trim().length < 5)) {
-      return NextResponse.json({ error: 'Enter a street address or landmark for Abuja delivery' }, { status: 400 });
+    if (parsed.fulfillmentMethod === 'delivery') {
+      if (Boolean(abujaLocation) === Boolean(stateLocation)) {
+        return NextResponse.json({ error: 'Select exactly one delivery location' }, { status: 400 });
+      }
+      if (abujaLocation && (!address || address.trim().length < 5)) {
+        return NextResponse.json({ error: 'Enter a street address or landmark for Abuja delivery' }, { status: 400 });
+      }
     }
 
     // Re‑calculate totals on the server
@@ -52,8 +55,8 @@ export async function POST(request: Request) {
       return { product: { ...prod, price: unitPrice }, quantity: item.quantity };
     });
 
-    const selectedLocation = abujaLocation || stateLocation!;
-    const shippingCost = getShippingCost(selectedLocation);
+    const selectedLocation = abujaLocation || stateLocation;
+    const shippingCost = parsed.fulfillmentMethod === 'pickup' ? 0 : selectedLocation ? getShippingCost(selectedLocation) : null;
     if (shippingCost === null) {
       return NextResponse.json({ error: 'Selected delivery location is not supported' }, { status: 400 });
     }
@@ -95,6 +98,7 @@ export async function POST(request: Request) {
     const orderDoc = db.collection('orders').doc(reference);
     await orderDoc.set({
       customer: parsed.customer,
+      fulfillmentMethod: parsed.fulfillmentMethod,
       cart: detailedCart,
       subTotal,
       shipping: shippingCost,

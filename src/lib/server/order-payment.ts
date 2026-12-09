@@ -14,6 +14,7 @@ type OrderData = {
   customer?: Parameters<typeof sendOrderNotification>[0]['customer'];
   cart?: Parameters<typeof sendOrderNotification>[0]['cart'];
   shipping?: Parameters<typeof sendOrderNotification>[0]['shipping'];
+  fulfillmentMethod?: 'delivery' | 'pickup';
   status?: string;
   notificationStatus?: string;
   notificationStartedAt?: string;
@@ -83,6 +84,7 @@ export async function confirmPaidOrder(
     cart: result.order.cart!,
     total: Number(result.order.total),
     shipping: Number(result.order.shipping),
+    fulfillmentMethod: result.order.fulfillmentMethod ?? 'delivery',
   };
   if (options.deferNotification) {
     return { ok: true, alreadyPaid: result.alreadyPaid, notification };

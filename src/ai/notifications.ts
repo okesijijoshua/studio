@@ -29,6 +29,7 @@ const OrderNotificationInputSchema = z.object({
   cart: z.array(CartItemSchema).min(1).max(50),
   total: z.number().finite().nonnegative(),
   shipping: z.number().finite().nonnegative(),
+  fulfillmentMethod: z.enum(['delivery', 'pickup']).default('delivery'),
 });
 
 export type OrderNotificationInput = z.infer<typeof OrderNotificationInputSchema>;
@@ -56,6 +57,9 @@ export async function sendOrderNotification(input: OrderNotificationInput): Prom
   const address = input.customer.address && input.customer.address !== 'N/A'
     ? `<p><strong>Address:</strong> ${escapeHtml(input.customer.address)}</p>`
     : '';
+  const fulfillmentDetails = input.fulfillmentMethod === 'pickup'
+    ? '<p><strong>Fulfillment:</strong> Pick up</p><p>Pickup arrangements will be confirmed with the customer after the order is placed.</p>'
+    : `<p><strong>Fulfillment:</strong> Delivery</p><p><strong>Delivery Location:</strong> ${deliveryLocation}</p>${address}`;
 
   // Build HTML for cart items (shared between emails)
   const cartItemsHtml = input.cart
@@ -79,8 +83,7 @@ export async function sendOrderNotification(input: OrderNotificationInput): Prom
       <p><strong>Name:</strong> ${customerName}</p>
       <p><strong>Email:</strong> ${escapeHtml(input.customer.email)}</p>
       <p><strong>Phone:</strong> ${customerPhone}</p>
-      <p><strong>Delivery Location:</strong> ${deliveryLocation}</p>
-      ${address}
+      ${fulfillmentDetails}
       <h2 style="border-bottom: 1px solid #ddd; padding-bottom: 5px;">Order Summary</h2>
       <table style="width: 100%; border-collapse: collapse;">
         <thead>
@@ -122,11 +125,10 @@ export async function sendOrderNotification(input: OrderNotificationInput): Prom
       <h3 style="text-align: right; margin-top: 20px;">Subtotal: ₦${(input.total - input.shipping).toFixed(2)}</h3>
       <h3 style="text-align: right;">Shipping: ₦${input.shipping.toFixed(2)}</h3>
       <h2 style="text-align: right; color: #333;">Total: ₦${input.total.toFixed(2)}</h2>
-      <h2 style="border-top: 1px solid #ddd; padding-top: 20px; margin-top: 30px;">Shipping Details</h2>
+      <h2 style="border-top: 1px solid #ddd; padding-top: 20px; margin-top: 30px;">Order Fulfillment</h2>
       <p><strong>Name:</strong> ${customerName}</p>
-      <p><strong>Delivery Location:</strong> ${deliveryLocation}</p>
-      ${address}
-      <p>We will contact you via your provided phone number (${customerPhone}) regarding delivery.</p>
+      ${fulfillmentDetails}
+      <p>We will contact you via your provided phone number (${customerPhone}) regarding ${input.fulfillmentMethod === 'pickup' ? 'pickup arrangements' : 'delivery'}.</p>
       <p style="margin-top: 20px;">Thanks again for shopping with DekemiScents!</p>
     </div>
   `;

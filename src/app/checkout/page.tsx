@@ -35,21 +35,23 @@ import { getShippingCost, abujaLocations, nigeriaStates } from '@/lib/shipping';
 import { getProductPricing } from '@/lib/pricing';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Separator } from '@/components/ui/separator';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 
 const formSchema = z.object({
+  fulfillmentMethod: z.enum(['delivery', 'pickup']),
   fullName: z.string().min(3, 'Full name must be at least 3 characters.'),
   email: z.string().email('Please enter a valid email address.'),
   phone: z.string().min(10, 'Please enter a valid phone number.'),
   address: z.string().optional(),
   abujaLocation: z.string().optional(),
   stateLocation: z.string().optional(),
-}).refine(data => data.abujaLocation || data.stateLocation, {
+}).refine(data => data.fulfillmentMethod === 'pickup' || data.abujaLocation || data.stateLocation, {
     message: "Please select a delivery location.",
     path: ['abujaLocation'], 
 }).refine(data => {
     // If an Abuja location is selected, address is required
-    if (data.abujaLocation) {
+    if (data.fulfillmentMethod === 'delivery' && data.abujaLocation) {
         return !!data.address && data.address.trim().length >= 5;
     }
     return true;
@@ -70,6 +72,7 @@ export default function CheckoutPage() {
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      fulfillmentMethod: 'delivery',
       fullName: '',
       email: '',
       phone: '',
@@ -80,6 +83,7 @@ export default function CheckoutPage() {
   });
 
   const { formState, reset, trigger, setValue, watch, getValues } = form;
+  const fulfillmentMethod = watch('fulfillmentMethod');
   
   // State for payment verification UI
   const [verifying, setVerifying] = useState(false);
@@ -90,10 +94,10 @@ export default function CheckoutPage() {
   const watchedStateLocation = watch('stateLocation');
 
   useEffect(() => {
-    const location = watchedAbujaLocation || watchedStateLocation;
+    const location = fulfillmentMethod === 'delivery' ? watchedAbujaLocation || watchedStateLocation : '';
     setSelectedState(location || '');
     
-    const isLocal = !!watchedAbujaLocation;
+    const isLocal = fulfillmentMethod === 'delivery' && !!watchedAbujaLocation;
     setIsLocalDelivery(isLocal);
 
     if (!isLocal && watchedStateLocation) {
@@ -103,10 +107,10 @@ export default function CheckoutPage() {
             setValue('address', '');
         }
     }
-  }, [watchedAbujaLocation, watchedStateLocation, setValue, getValues]);
+  }, [fulfillmentMethod, watchedAbujaLocation, watchedStateLocation, setValue, getValues]);
   
   // Calculate delivery fee
-  const shippingCost: number | null = selectedState ? getShippingCost(selectedState) : null;
+  const shippingCost: number | null = fulfillmentMethod === 'pickup' ? 0 : selectedState ? getShippingCost(selectedState) : null;
   const finalTotal = totalPrice + (shippingCost || 0);
 
   // Payment verification after Paystack redirect is handled via useEffect below.
@@ -130,6 +134,7 @@ export default function CheckoutPage() {
         abujaLocation: values.abujaLocation,
         stateLocation: values.stateLocation,
       },
+      fulfillmentMethod: values.fulfillmentMethod,
       cart: cartItems.map(item => ({ product: { id: item.product.id }, quantity: item.quantity })),
     };
     try {
@@ -223,7 +228,7 @@ export default function CheckoutPage() {
             Checkout
         </h1>
         <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-          Complete your order by providing your delivery details below.
+          Choose delivery or pick up, then provide your contact details.
         </p>
       </div>
       
@@ -233,7 +238,7 @@ export default function CheckoutPage() {
             <CardHeader>
                 <CardTitle className="font-headline text-2xl flex items-center gap-2">
                     <Truck className="h-6 w-6" />
-                    Delivery Information
+                    Delivery or Pick up
                 </CardTitle>
             </CardHeader>
             <CardContent>
@@ -250,8 +255,43 @@ export default function CheckoutPage() {
                                 <FormItem><FormLabel>Phone Number</FormLabel><FormControl><Input type="tel" placeholder="08012345678" {...field} /></FormControl><FormMessage /></FormItem>
                             )} />
                         </div>
+
+                        <FormField control={form.control} name="fulfillmentMethod" render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-base font-semibold">How would you like to receive your order?</FormLabel>
+                            <FormControl>
+                              <RadioGroup
+                                onValueChange={(value) => {
+                                  field.onChange(value);
+                                  if (value === 'pickup') {
+                                    setValue('abujaLocation', '');
+                                    setValue('stateLocation', '');
+                                    setValue('address', '');
+                                  }
+                                }}
+                                value={field.value}
+                                className="grid grid-cols-2 gap-3"
+                              >
+                                <label htmlFor="fulfillment-delivery" className={`flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition-colors ${field.value === 'delivery' ? 'border-primary bg-primary/5' : 'border-input hover:bg-muted/50'}`}>
+                                  <RadioGroupItem value="delivery" id="fulfillment-delivery" />
+                                  <span className="font-medium">Delivery</span>
+                                </label>
+                                <label htmlFor="fulfillment-pickup" className={`flex cursor-pointer items-center gap-3 rounded-lg border p-4 transition-colors ${field.value === 'pickup' ? 'border-primary bg-primary/5' : 'border-input hover:bg-muted/50'}`}>
+                                  <RadioGroupItem value="pickup" id="fulfillment-pickup" />
+                                  <span className="font-medium">Pick up</span>
+                                </label>
+                              </RadioGroup>
+                            </FormControl>
+                            <FormDescription>
+                              {field.value === 'pickup'
+                                ? 'No delivery fee. We will contact you to confirm pickup arrangements after your order.'
+                                : 'Choose delivery and enter your location below to see the delivery fee.'}
+                            </FormDescription>
+                            <FormMessage />
+                          </FormItem>
+                        )} />
                         
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {fulfillmentMethod === 'delivery' && <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <FormField control={form.control} name="abujaLocation" render={({ field }) => (
                                 <FormItem>
                                     <FormLabel className="flex items-center gap-1.5 font-semibold">
@@ -304,7 +344,7 @@ export default function CheckoutPage() {
                                     <FormMessage />
                                 </FormItem>
                             )} />
-                        </div>
+                        </div>}
 
                         {/* Instant Price Notification Banner */}
                         {selectedState && shippingCost !== null && (
@@ -331,7 +371,7 @@ export default function CheckoutPage() {
                             </Alert>
                         )}
                         
-                        <FormField control={form.control} name="address" render={({ field }) => (
+                        {fulfillmentMethod === 'delivery' && <FormField control={form.control} name="address" render={({ field }) => (
                             <FormItem>
                                 <FormLabel>Detailed Delivery Address / Landmark</FormLabel>
                                 <FormControl>
@@ -348,12 +388,12 @@ export default function CheckoutPage() {
                                 )}
                                 <FormMessage />
                             </FormItem>
-                        )} />
+                        )} />}
 
                          <Button 
                             type="button" 
                             onClick={handleProceedToPayment} 
-                            disabled={formState.isSubmitting || totalItems === 0 || !selectedState} 
+                            disabled={formState.isSubmitting || totalItems === 0 || (fulfillmentMethod === 'delivery' && !selectedState)}
                             className="w-full text-base sm:text-lg py-3 h-auto"
                          >
                             {formState.isSubmitting 
