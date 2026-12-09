@@ -18,10 +18,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { useCurrency } from '@/hooks/use-currency';
 import { Badge } from '@/components/ui/badge';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -29,11 +27,19 @@ import { Filter, Search } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Input } from '@/components/ui/input';
+import { getProductPricing } from '@/lib/pricing';
 
 const PERFUME_TYPES = ['All Perfumes', 'Dekemi Perfumes', 'Designer Perfumes', 'Signature Perfumes', 'Mini Perfumes'];
 const BRANDS = [...new Set(allProducts.filter(p => p.category === 'Perfume').map(p => p.brand))];
 const NOTE_CATEGORIES = [...new Set(allProducts.filter(p => p.notes).map(p => p.notes!))];
-const MAX_PRICE = Math.max(...allProducts.filter(p => p.category === 'Perfume').map(p => p.price));
+const PRICE_BANDS = [
+  { label: 'Below ₦50,000', min: 0, max: 50_000 },
+  { label: '₦50,001 - ₦100,000', min: 50_001, max: 100_000 },
+  { label: '₦100,001 - ₦200,000', min: 100_001, max: 200_000 },
+  { label: '₦200,001 - ₦500,000', min: 200_001, max: 500_000 },
+  { label: '₦500,001 - ₦1,000,000', min: 500_001, max: 1_000_000 },
+  { label: '₦1,000,000+', min: 1_000_001, max: Infinity },
+];
 const PRODUCTS_PER_PAGE = 10;
 
 const DOTS = '...';
@@ -79,7 +85,6 @@ const usePagination = ({ totalPages, siblingCount = 1, currentPage }: { totalPag
 };
 
 function CollectionsContent() {
-  const { formatPrice } = useCurrency();
   const searchParams = useSearchParams();
   const { isMobile, isMounted } = useIsMobile();
 
@@ -87,7 +92,7 @@ function CollectionsContent() {
   const [selectedPerfumeType, setSelectedPerfumeType] = useState<string | null>(null);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedNoteCategories, setSelectedNoteCategories] = useState<string[]>([]);
-  const [priceRange, setPriceRange] = useState([0, MAX_PRICE]);
+  const [selectedPriceBand, setSelectedPriceBand] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   
@@ -111,7 +116,7 @@ function CollectionsContent() {
     if (!pageParam) {
       setCurrentPage(1);
     }
-  }, [selectedPerfumeType, selectedBrands, selectedNoteCategories, priceRange, sortOption, searchTerm]);
+  }, [selectedPerfumeType, selectedBrands, selectedNoteCategories, selectedPriceBand, sortOption, searchTerm]);
 
   const filteredAndSortedProducts = useMemo(() => {
     let products = allProducts.filter(p => p.category === 'Perfume');
@@ -137,7 +142,15 @@ function CollectionsContent() {
       products = products.filter(p => p.notes && selectedNoteCategories.includes(p.notes));
     }
 
-    products = products.filter(p => p.price >= priceRange[0] && p.price <= priceRange[1]);
+    if (selectedPriceBand) {
+      const band = PRICE_BANDS.find(option => option.label === selectedPriceBand);
+      if (band) {
+        products = products.filter(product => {
+          const { salePrice } = getProductPricing(product);
+          return salePrice >= band.min && salePrice <= band.max;
+        });
+      }
+    }
 
     switch (sortOption) {
       case 'price-asc':
@@ -155,7 +168,7 @@ function CollectionsContent() {
     }
 
     return products;
-  }, [sortOption, selectedPerfumeType, selectedBrands, selectedNoteCategories, priceRange, searchTerm]);
+  }, [sortOption, selectedPerfumeType, selectedBrands, selectedNoteCategories, selectedPriceBand, searchTerm]);
 
   const totalPages = Math.ceil(filteredAndSortedProducts.length / PRODUCTS_PER_PAGE);
 
@@ -183,6 +196,30 @@ function CollectionsContent() {
   const toggleArrayFilter = (setter: React.Dispatch<React.SetStateAction<string[]>>, value: string) => {
     setter(prev => prev.includes(value) ? prev.filter(item => item !== value) : [...prev, value]);
   };
+
+  const PriceBandOptions = () => (
+    <div className="mt-2 space-y-2">
+      <Button
+        type="button"
+        variant={selectedPriceBand === null ? 'secondary' : 'ghost'}
+        className="w-full justify-start"
+        onClick={() => setSelectedPriceBand(null)}
+      >
+        All Prices
+      </Button>
+      {PRICE_BANDS.map(band => (
+        <Button
+          key={band.label}
+          type="button"
+          variant={selectedPriceBand === band.label ? 'secondary' : 'ghost'}
+          className="w-full justify-start"
+          onClick={() => setSelectedPriceBand(band.label)}
+        >
+          {band.label}
+        </Button>
+      ))}
+    </div>
+  );
 
   const Filters = () => (
     <div className="space-y-6">
@@ -237,19 +274,7 @@ function CollectionsContent() {
       </div>
       <div>
         <Label className="text-lg font-headline">Price Range</Label>
-        <div className="mt-4">
-          <Slider
-            min={0}
-            max={MAX_PRICE}
-            step={1000}
-            value={priceRange}
-            onValueChange={(value) => setPriceRange(value)}
-          />
-          <div className="flex justify-between text-sm text-muted-foreground mt-2">
-            <span>{formatPrice(priceRange[0])}</span>
-            <span>{formatPrice(priceRange[1])}</span>
-          </div>
-        </div>
+        <PriceBandOptions />
       </div>
     </div>
   );
@@ -316,19 +341,7 @@ function CollectionsContent() {
       <AccordionItem value="price">
         <AccordionTrigger className="text-lg font-headline">Price</AccordionTrigger>
         <AccordionContent>
-          <div className="mt-4">
-            <Slider
-              min={0}
-              max={MAX_PRICE}
-              step={1000}
-              value={priceRange}
-              onValueChange={(value) => setPriceRange(value)}
-            />
-            <div className="flex justify-between text-sm text-muted-foreground mt-2">
-              <span>{formatPrice(priceRange[0])}</span>
-              <span>{formatPrice(priceRange[1])}</span>
-            </div>
-          </div>
+          <PriceBandOptions />
         </AccordionContent>
       </AccordionItem>
     </Accordion>
