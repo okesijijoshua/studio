@@ -28,18 +28,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Input } from '@/components/ui/input';
 import { getProductPricing } from '@/lib/pricing';
+import { PRICE_BANDS, PriceBandOptions } from '@/components/shared/price-band-options';
 
 const PERFUME_TYPES = ['All Perfumes', 'Dekemi Perfumes', 'Designer Perfumes', 'Signature Perfumes', 'Mini Perfumes'];
 const BRANDS = [...new Set(allProducts.filter(p => p.category === 'Perfume').map(p => p.brand))];
 const NOTE_CATEGORIES = [...new Set(allProducts.filter(p => p.notes).map(p => p.notes!))];
-const PRICE_BANDS = [
-  { label: 'Below ₦50,000', min: 0, max: 50_000 },
-  { label: '₦50,001 - ₦100,000', min: 50_001, max: 100_000 },
-  { label: '₦100,001 - ₦200,000', min: 100_001, max: 200_000 },
-  { label: '₦200,001 - ₦500,000', min: 200_001, max: 500_000 },
-  { label: '₦500,001 - ₦1,000,000', min: 500_001, max: 1_000_000 },
-  { label: '₦1,000,000+', min: 1_000_001, max: Infinity },
-];
 const PRODUCTS_PER_PAGE = 10;
 
 const DOTS = '...';
@@ -92,7 +85,7 @@ function CollectionsContent() {
   const [selectedPerfumeType, setSelectedPerfumeType] = useState<string | null>(null);
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
   const [selectedNoteCategories, setSelectedNoteCategories] = useState<string[]>([]);
-  const [selectedPriceBand, setSelectedPriceBand] = useState<string | null>(null);
+  const [selectedPriceBand, setSelectedPriceBand] = useState<(typeof PRICE_BANDS)[number]['label'] | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   
@@ -197,30 +190,6 @@ function CollectionsContent() {
     setter(prev => prev.includes(value) ? prev.filter(item => item !== value) : [...prev, value]);
   };
 
-  const PriceBandOptions = () => (
-    <div className="mt-2 space-y-2">
-      <Button
-        type="button"
-        variant={selectedPriceBand === null ? 'secondary' : 'ghost'}
-        className="w-full justify-start"
-        onClick={() => setSelectedPriceBand(null)}
-      >
-        All Prices
-      </Button>
-      {PRICE_BANDS.map(band => (
-        <Button
-          key={band.label}
-          type="button"
-          variant={selectedPriceBand === band.label ? 'secondary' : 'ghost'}
-          className="w-full justify-start"
-          onClick={() => setSelectedPriceBand(band.label)}
-        >
-          {band.label}
-        </Button>
-      ))}
-    </div>
-  );
-
   const Filters = () => (
     <div className="space-y-6">
       <div>
@@ -274,7 +243,7 @@ function CollectionsContent() {
       </div>
       <div>
         <Label className="text-lg font-headline">Price Range</Label>
-        <PriceBandOptions />
+        <PriceBandOptions value={selectedPriceBand} onChange={setSelectedPriceBand} />
       </div>
     </div>
   );
@@ -341,7 +310,7 @@ function CollectionsContent() {
       <AccordionItem value="price">
         <AccordionTrigger className="text-lg font-headline">Price</AccordionTrigger>
         <AccordionContent>
-          <PriceBandOptions />
+          <PriceBandOptions value={selectedPriceBand} onChange={setSelectedPriceBand} />
         </AccordionContent>
       </AccordionItem>
     </Accordion>

@@ -17,10 +17,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { useCurrency } from '@/hooks/use-currency';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Filter, Search } from 'lucide-react';
@@ -28,9 +26,10 @@ import { useSearchParams } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Input } from '@/components/ui/input';
+import { getProductPricing } from '@/lib/pricing';
+import { PRICE_BANDS, PriceBandOptions } from '@/components/shared/price-band-options';
 
 const BRANDS = [...new Set(allProducts.filter(p => p.category === 'Accessory').map(p => p.brand))];
-const MAX_PRICE = Math.max(...allProducts.filter(p => p.category === 'Accessory').map(p => p.price));
 const PRODUCTS_PER_PAGE = 10;
 
 const DOTS = '...';
@@ -77,13 +76,12 @@ const usePagination = ({ totalPages, siblingCount = 1, currentPage }: { totalPag
 
 function AccessoriesContent() {
   // Original component body starts here
-  const { formatPrice } = useCurrency();
   const { isMobile, isMounted } = useIsMobile();
   const searchParams = useSearchParams();
 
   const [sortOption, setSortOption] = useState('name-asc');
   const [selectedBrands, setSelectedBrands] = useState<string[]>([]);
-  const [priceRange, setPriceRange] = useState([0, MAX_PRICE]);
+  const [selectedPriceBand, setSelectedPriceBand] = useState<(typeof PRICE_BANDS)[number]['label'] | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
 
@@ -100,7 +98,7 @@ function AccessoriesContent() {
     if (!pageParam) {
       setCurrentPage(1);
     }
-  }, [selectedBrands, priceRange, sortOption, searchTerm]);
+  }, [selectedBrands, selectedPriceBand, sortOption, searchTerm]);
 
   const filteredAndSortedProducts = useMemo(() => {
     let products = allProducts.filter(p => p.category === 'Accessory');
@@ -117,7 +115,15 @@ function AccessoriesContent() {
       products = products.filter(p => selectedBrands.includes(p.brand));
     }
 
-    products = products.filter(p => p.price >= priceRange[0] && p.price <= priceRange[1]);
+    if (selectedPriceBand) {
+      const band = PRICE_BANDS.find(option => option.label === selectedPriceBand);
+      if (band) {
+        products = products.filter(product => {
+          const { salePrice } = getProductPricing(product);
+          return salePrice >= band.min && salePrice <= band.max;
+        });
+      }
+    }
 
     switch (sortOption) {
       case 'price-asc':
@@ -135,7 +141,7 @@ function AccessoriesContent() {
     }
 
     return products;
-  }, [sortOption, selectedBrands, priceRange, searchTerm]);
+  }, [sortOption, selectedBrands, selectedPriceBand, searchTerm]);
 
   const totalPages = Math.ceil(filteredAndSortedProducts.length / PRODUCTS_PER_PAGE);
 
@@ -179,19 +185,7 @@ function AccessoriesContent() {
         </div>
         <div>
             <Label className="text-lg font-headline">Price Range</Label>
-            <div className="mt-4">
-                <Slider
-                    min={0}
-                    max={MAX_PRICE}
-                    step={1000}
-                    value={priceRange}
-                    onValueChange={(value) => setPriceRange(value)}
-                />
-                <div className="flex justify-between text-sm text-muted-foreground mt-2">
-                    <span>{formatPrice(priceRange[0])}</span>
-                    <span>{formatPrice(priceRange[1])}</span>
-                </div>
-            </div>
+            <PriceBandOptions value={selectedPriceBand} onChange={setSelectedPriceBand} />
         </div>
     </div>
   );
@@ -229,19 +223,7 @@ function AccessoriesContent() {
          <AccordionItem value="price">
              <AccordionTrigger className="text-lg font-headline">Price</AccordionTrigger>
              <AccordionContent>
-                 <div className="mt-4">
-                     <Slider
-                     min={0}
-                     max={MAX_PRICE}
-                     step={1000}
-                     value={priceRange}
-                     onValueChange={(value) => setPriceRange(value)}
-                     />
-                     <div className="flex justify-between text-sm text-muted-foreground mt-2">
-                         <span>{formatPrice(priceRange[0])}</span>
-                         <span>{formatPrice(priceRange[1])}</span>
-                     </div>
-                 </div>
+                 <PriceBandOptions value={selectedPriceBand} onChange={setSelectedPriceBand} />
              </AccordionContent>
          </AccordionItem>
      </Accordion>
