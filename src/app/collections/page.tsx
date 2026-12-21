@@ -30,7 +30,7 @@ import { Input } from '@/components/ui/input';
 import { getProductPricing } from '@/lib/pricing';
 import { PRICE_BANDS, PriceBandOptions } from '@/components/shared/price-band-options';
 
-const PERFUME_TYPES = ['All Perfumes', 'Dekemi Perfumes', 'Designer Perfumes', 'Signature Perfumes', 'Mini Perfumes'];
+const PERFUME_TYPES = ['All Perfumes', 'Dekemi Perfumes', 'Designer Perfumes', 'Signature Perfumes'];
 const BRANDS = [...new Set(allProducts.filter(p => p.category === 'Perfume').map(p => p.brand))];
 const NOTE_CATEGORIES = [...new Set(allProducts.filter(p => p.notes).map(p => p.notes!))];
 const PRODUCTS_PER_PAGE = 10;
