@@ -1762,7 +1762,7 @@ const catalogProducts: Product[] = [
       "color": "Varaints",
       "material": "Aluminum"
     }
-  },i8iu
+  },
   {
     "id": "117",
     "name": "Armani Stronger With You Powerfully",
