@@ -1750,34 +1750,19 @@ const catalogProducts: Product[] = [
   },
   {
     "id": "115",
-    "name": "Rose Gold Atomizer",
+    "name": "Atomizer",
     "description": "A stylish and convenient way to carry your favorite fragrance on the go. This sleek rose gold atomizer is perfect for travel or touch-ups throughout the day.",
     "vibeCheck": "Effortless elegance in your pocket. For the one who is always prepared to refresh their scent and their mood.",
-    "price": 5000,
-    "image": "/images/rose-gold-atomizer.jpg",
+    "price": 2500,
+    "image": "/images/atomizers.jpeg",
     "category": "Accessory",
     "brand": "-",
     "details": {
       "size": "5ml",
-      "color": "Rose Gold",
+      "color": "Varaints",
       "material": "Aluminum"
     }
-  },
-  {
-    "id": "116",
-    "name": "Black Metal Atomizer",
-    "description": "A durable and discreet way to carry your signature scent. This matte black metal atomizer is built for resilience and style, perfect for any occasion.",
-    "vibeCheck": "Sleek, modern, and understated. The essential accessory for the man or woman on the move who values both function and form.",
-    "price": 500,
-    "image": "/images/black-metal-atomizer.jpg",
-    "category": "Accessory",
-    "brand": "-",
-    "details": {
-      "size": "5ml",
-      "color": "Matte Black",
-      "material": "Aluminum"
-    }
-  },
+  },i8iu
   {
     "id": "117",
     "name": "Armani Stronger With You Powerfully",

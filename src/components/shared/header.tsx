@@ -31,7 +31,7 @@ const perfumeCategories = [
     { href: '/collections?type=Dekemi', label: 'Dekemi Perfumes' },
     { href: '/collections?type=Designer', label: 'Designer Perfumes' },
     { href: '/collections?type=Signature', label: 'Signature Perfumes' },
-    { href: '/collections?type=Mini', label: 'Mini Perfumes' },
+    /*{ href: '/collections?type=Mini', label: 'Mini Perfumes' }*/,
 ];
 
 export function Header() {
