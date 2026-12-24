@@ -2435,7 +2435,7 @@ const catalogProducts: Product[] = [
     "brand": "Lattafa",
     "description": "A rich, sweet and spicy fragrance featuring cinnamon, nutmeg, dates, praline, vanilla and tonka.",
     "vibeCheck": "Cosy festive nights. Warm spices, delicious sweetness and creamy vanilla wrap around you like a luxurious blanket on a cool evening.",
-    "price": 45000,
+    "price": 48000,
     "image": "/images/lattafa_khamrah_edp_100ml.jpeg",
     "category": "Perfume",
     "perfumeType": "Signature",
@@ -2572,6 +2572,51 @@ const catalogProducts: Product[] = [
     "vibeCheck": "Unapologetically bold. Rich whiskey, smoky oud and smooth leather create a daring fragrance that radiates confidence, intensity and irresistible attitude.",
     "price": 60000,
     "image": "/images/Teriaq Intense Lataffa.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Oriental",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "176",
+    "name": "Riiffs Freeze",
+    "brand": "Riiffs",
+    "description": "An icy burst of bergamot and grapefruit meets refreshing iced ginger and delicate tea, gradually melting into smooth cedarwood and Ambermax for a crisp, woody finish.",
+    "vibeCheck": "Cool relief on hot days. Imagine an icy breeze against your skin, sparkling citrus in the air and a refreshing woody trail that keeps you feeling effortlessly fresh. Clean, confident and seriously refreshing.",
+    "price": 55000,
+    "image": "/images/Freeze Riffs.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Woody",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "177",
+    "name": "Ard Al Zaafaran Saheb",
+    "brand": "Ard Al Zaafaran",
+    "description": "A vibrant blend of juicy orange and blackcurrant meets aromatic juniper and cardamom, softened by delicate jasmine before settling into smoky cedarwood and earthy vetiver.",
+    "vibeCheck": "Sharp and self-assured. Fresh, sophisticated and effortlessly bold. Imagine stepping out in a perfectly tailored outfit, feeling confident without trying too hard. A crisp fruity opening with a mysterious woody edge that means business.",
+    "price": 30000,
+    "image": "/images/Ard-Al-Zaafaran-Saheb.jpg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Floral",
+    "details": {
+      "size": "70ml"
+    }
+  },
+  {
+    "id": "178",
+    "name": "Lattafa Pride Leen",
+    "brand": "Lattafa",
+    "description": "A radiant fusion of juicy mango, sparkling bergamot and warm ginger, beautifully spiced with turmeric. Lush jasmine and creamy tuberose bloom over a luxurious base of sandalwood, musk and smoky incense.",
+    "vibeCheck": "Golden-hour glamour. Imagine warm sunlight kissing your skin, juicy mango sweetness floating through the air and creamy white florals wrapping you in effortless elegance. Exotic, radiant and beautifully sophisticated. A fragrance that feels like luxury in the sunshine.",
+    "price": 72000,
+    "image": "/images/Lattafa pride leen.jpeg",
     "category": "Perfume",
     "perfumeType": "Signature",
     "notes": "Oriental",
