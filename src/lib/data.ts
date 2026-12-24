@@ -2364,7 +2364,7 @@ const catalogProducts: Product[] = [
     "image": "/images/Rage Rave.jpeg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Fruity",
+    "notes": "Floral",
     "details": {
       "size": "100ml"
     }
