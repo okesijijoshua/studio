@@ -2513,7 +2513,7 @@ const catalogProducts: Product[] = [
     "price": 65000,
     "image": "/images/9pm Night Out.jpeg",
     "category": "Perfume",
-    "perfumeType": "Afnan",
+    "perfumeType": "Signature",
     "notes": "Fresh",
     "details": {
       "size": "100ml"
