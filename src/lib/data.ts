@@ -2323,6 +2323,261 @@ const catalogProducts: Product[] = [
     "perfumeType": "Signature",
     "notes": "Oriental",
     "details": { "size": "100ml" }
+  },
+  {
+    "id": "160",
+    "name": "Arabiyat Hypnotic Amber",
+    "brand": "Arabiyat",
+    "description": "A warm, smoky amber fragrance blending bergamot, incense, rose, amber and cedarwood, leaving a soft, sensual trail.",
+    "vibeCheck": "Mysterious evenings. A captivating blend of smoky warmth and sensual elegance that feels intimate, alluring and effortlessly sophisticated.",
+    "price": 55000,
+    "image": "/images/Hypnotic amber Arabiyat.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Woody",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "161",
+    "name": "Riiffs Freeze",
+    "brand": "Riiffs",
+    "description": "An icy citrus fragrance combining bergamot, grapefruit, iced ginger, tea, cedarwood and Ambermax for a refreshing woody finish.",
+    "vibeCheck": "Cool relief on hot days. Fresh, crisp and effortlessly refreshing, like a cool breeze cutting through the afternoon heat.",
+    "price": 55000,
+    "image": "/images/Riiffs-Freeze.jpg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Woody",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "161",
+    "name": "Rave Rage",
+    "brand": "Rave",
+    "description": "A vibrant blend of apple, mint, lavender, cinnamon, geranium, vanilla and cedarwood. Crisp fruity freshness gradually settles into warm spice.",
+    "vibeCheck": "Bold and energetic. A lively burst of confidence that keeps you feeling fresh, adventurous and ready to make an impression.",
+    "price": 35000,
+    "image": "/images/Rage Rave.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Fruity",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "162",
+    "name": "Qasida Sahm",
+    "brand": "Qasida",
+    "description": "A powerful fragrance combining juicy mango, citrus and ginger with rich woods, spice, oud, leather and amber.",
+    "vibeCheck": "Confident and commanding. A bold statement fragrance that balances juicy sweetness with deep, luxurious woods and undeniable presence.",
+    "price": 90000,
+    "image": "/images/Qasida Sahm.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Fruity",
+    "details": {
+      "size": "200ml"
+    }
+  },
+  {
+    "id": "163",
+    "name": "Assaf Strike Black",
+    "brand": "Assaf",
+    "description": "A sophisticated combination of bergamot, blackcurrant, pineapple, cinnamon, vetiver and patchouli. Bright fruits transition into a smoky, woody finish.",
+    "vibeCheck": "Boardroom to dinner. Sharp, confident and effortlessly polished. A fragrance that moves seamlessly from serious business to elegant evenings.",
+    "price": 90000,
+    "image": "/images/Strike Assaf.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Woody",
+    "details": {
+      "size": "125ml"
+    }
+  },
+  {
+    "id": "164",
+    "name": "Assaf Attacks",
+    "brand": "Assaf",
+    "description": "A clean, structured woody aromatic fragrance featuring basil, vetiver, freesia, Akigalawood and patchouli.",
+    "vibeCheck": "Quiet authority. Understated yet powerful, with a refined woody freshness that speaks confidence without demanding attention.",
+    "price": 90000,
+    "image": "/images/Attacks Assaf.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Woody",
+    "details": {
+      "size": "150ml"
+    }
+  },
+  {
+    "id": "165",
+    "name": "Khamrah Waha",
+    "brand": "Lattafa",
+    "description": "A breezy, salty-citrus fragrance combining bergamot, yuzu, sea salt, ginger, vanilla and musk for a refreshing interpretation of Khamrah.",
+    "vibeCheck": "Holiday by the water. Imagine salty ocean air, sparkling citrus and soft vanilla warmth. Relaxed, refreshing and beautifully carefree.",
+    "price": 54000,
+    "image": "/images/Khamrah Waha.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Oriental",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "166",
+    "name": "Khamrah",
+    "brand": "Lattafa",
+    "description": "A rich, sweet and spicy fragrance featuring cinnamon, nutmeg, dates, praline, vanilla and tonka.",
+    "vibeCheck": "Cosy festive nights. Warm spices, delicious sweetness and creamy vanilla wrap around you like a luxurious blanket on a cool evening.",
+    "price": 45000,
+    "image": "/images/lattafa_khamrah_edp_100ml.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Spicy",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "167",
+    "name": "Asad Elixir",
+    "brand": "Lattafa",
+    "description": "A dark, spicy fragrance blending pink pepper, saffron, tobacco, vanilla, patchouli and amber for a warm, powerful finish.",
+    "vibeCheck": "Powerful after dark. Intense, mysterious and magnetic. A bold fragrance that commands attention with every step.",
+    "price": 40000,
+    "image": "/images/Aasad Elixir.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Spicy",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "168",
+    "name": "Oud & Roses",
+    "brand": "Ahmed Al Maghribi",
+    "description": "An elegant fragrance combining Turkish rose, lavender, frankincense, oud, musk and amber. Delicate florals gradually deepen into luxurious oud.",
+    "vibeCheck": "Regal romance. Soft roses meet rich, majestic oud in a beautifully sophisticated fragrance that feels timeless, romantic and luxurious.",
+    "price": 87000,
+    "image": "/images/Oud and Roses.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Woody",
+    "details": {
+      "size": "60ml"
+    }
+  },
+  {
+    "id": "169",
+    "name": "Seasons Drift",
+    "brand": "Seasons",
+    "description": "A refreshing blend of lemon, grapefruit, pink pepper, cedar, ginger, sandalwood and amber. Zesty citrus freshness rests over smooth woods.",
+    "vibeCheck": "Easy, breezy everyday. Clean, uplifting and effortlessly stylish. The kind of fragrance that makes ordinary days feel beautifully put together.",
+    "price": 45000,
+    "image": "/images/Seasons Drift Riffs.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Fruity",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "170",
+    "name": "Seasons Rise",
+    "brand": "Seasons",
+    "description": "A deliciously warm fragrance blending orange blossom, nutmeg, caramel, toffee, cinnamon, praline and vanilla.",
+    "vibeCheck": "Sweet and comforting. A dreamy combination of warm spices and creamy dessert notes that feels cosy, indulgent and irresistibly inviting.",
+    "price": 45000,
+    "image": "/images/Seasons Rise Riffs.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Fruity",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "171",
+    "name": "9PM Night Out",
+    "brand": "Afnan",
+    "description": "A vibrant fragrance combining dragon fruit, cognac, cardamom, tonka, toffee and suede for a fruity, boozy sweetness with a bold presence.",
+    "vibeCheck": "Made for the party. Playful, daring and impossible to ignore. A deliciously sweet fragrance that brings confidence and excitement to every night out.",
+    "price": 65000,
+    "image": "/images/9pm Night Out.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Afnan",
+    "notes": "Fresh",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "172",
+    "name": "Lattafa Victoria",
+    "brand": "Lattafa",
+    "description": "A creamy citrus fragrance featuring lemon meringue, neroli and vanilla, balanced with a soft, powdery floral touch.",
+    "vibeCheck": "Sunny elegance. Bright lemon sweetness meets delicate florals and creamy vanilla. Fresh, graceful and effortlessly charming.",
+    "price": 49000,
+    "image": "/images/Victoria Lattafa.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Fresh",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "173",
+    "name": "Eternal Vanille",
+    "brand": "Eternal",
+    "description": "A rich, creamy vanilla fragrance blending blackberry, cocoa, vanilla, cedarwood, tonka and musk for a sophisticated woody depth.",
+    "vibeCheck": "Rich and grown-up. Dark berries, smooth cocoa and luxurious vanilla create a seductive sweetness that feels elegant, mature and beautifully addictive.",
+    "price": 56000,
+    "image": "/images/Eternal Vanille.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Oriental",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "174",
+    "name": "Khamrah Mira",
+    "brand": "Lattafa",
+    "description": "A deliciously sweet fragrance combining red currant, chestnut, vanilla and cocoa for a fruity, floral and chocolatey experience.",
+    "vibeCheck": "Date-night sweetness. Juicy fruits melt into creamy vanilla and soft chocolate warmth. Romantic, playful and irresistibly cosy.",
+    "price": 50000,
+    "image": "/images/Khamrah Mira.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Oriental",
+    "details": {
+      "size": "100ml"
+    }
+  },
+  {
+    "id": "175",
+    "name": "Teriaq intense",
+    "brand": "Lattafa",
+    "description": "An intense fragrance blending whiskey, bergamot, oud, caramel, tobacco, vanilla and leather for a bold, boozy and smoky experience.",
+    "vibeCheck": "Unapologetically bold. Rich whiskey, smoky oud and smooth leather create a daring fragrance that radiates confidence, intensity and irresistible attitude.",
+    "price": 60000,
+    "image": "/images/Teriaq Intense Lataffa.jpeg",
+    "category": "Perfume",
+    "perfumeType": "Signature",
+    "notes": "Oriental",
+    "details": {
+      "size": "100ml"
+    }
   }
 
 ];
