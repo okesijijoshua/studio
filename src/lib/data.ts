@@ -2379,7 +2379,7 @@ const catalogProducts: Product[] = [
     "image": "/images/Qasida Sahm.jpeg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Fruity",
+    "notes": "Fresh",
     "details": {
       "size": "200ml"
     }
@@ -2484,7 +2484,7 @@ const catalogProducts: Product[] = [
     "image": "/images/Seasons Drift Riffs.jpeg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Fruity",
+    "notes": "Fresh",
     "details": {
       "size": "100ml"
     }
@@ -2499,7 +2499,7 @@ const catalogProducts: Product[] = [
     "image": "/images/Seasons Rise Riffs.jpeg",
     "category": "Perfume",
     "perfumeType": "Signature",
-    "notes": "Fruity",
+    "notes": "Fresh",
     "details": {
       "size": "100ml"
     }
